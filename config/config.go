@@ -16,57 +16,52 @@ type Config struct {
 }
 
 type ServerConfig struct {
-	Port 	string
-	ReadTimeout	time.Duration
+	Port         string
+	ReadTimeout  time.Duration
 	WriteTimeout time.Duration
-	IdleTimeout time.Duration
+	IdleTimeout  time.Duration
 }
 
 type DatabaseConfig struct {
-	Host string
-	Port string
-	User string
+	Host     string
+	Port     string
+	User     string
 	Password string
-	Name string
-	SSLMode string
+	Name     string
+	SSLMode  string
 }
 
 type JWTConfig struct {
 	SecretKey string
-	ExpireIn time.Duration
+	ExpiresIn time.Duration
 }
 
 func LoadConfig() *Config {
-	//Load .env file if exists
+	// Load .env file if exists
 	if err := godotenv.Load(); err != nil {
-		log.Println("No .env file found, using environmen variables")
+		log.Println("No .env file found, using environment variables")
 	}
 
 	return &Config{
 		Server: ServerConfig{
-			Port: getEnv("SERVER_PORT", "8080"),
-			ReadTimeout: getEnvAsDuration("SERVER_READ_TIMEOUT", 10 * time.Second),
-			WriteTimeout: getEnvAsDuration("SERVER_WRITE_TIMEOUT", 10 * time.Second),
-			IdleTimeout: getEnvAsDuration("SERVER_IDLE_TIMEOUT", 10 * time.Second),
+			Port:         getEnv("SERVER_PORT", "8080"),
+			ReadTimeout:  getEnvAsDuration("SERVER_READ_TIMEOUT", 10*time.Second),
+			WriteTimeout: getEnvAsDuration("SERVER_WRITE_TIMEOUT", 10*time.Second),
+			IdleTimeout:  getEnvAsDuration("SERVER_IDLE_TIMEOUT", 60*time.Second),
 		},
-
 		Database: DatabaseConfig{
-			Host: getEnv("DB_HOST", "localhost"),
-			Port: getEnv("DB_PORT", "5432"),
-			User: getEnv("DB_USER", "taskhub"),
+			Host:     getEnv("DB_HOST", "localhost"),
+			Port:     getEnv("DB_PORT", "5432"),
+			User:     getEnv("DB_USER", "taskhub"),
 			Password: getEnv("DB_PASSWORD", "taskhub_password"),
-			Name: getEnv("DB_NAME", "taskhub_db"),
-			SSLMode: getEnv("DB_SSLMODE", "disable"),
+			Name:     getEnv("DB_NAME", "taskhub_db"),
+			SSLMode:  getEnv("DB_SSLMODE", "disable"),
 		},
-
 		JWT: JWTConfig{
-			SecretKey: getEnv("JWT_SECRET", "your-secret-key-in-production"),
-			ExpireIn: getEnvAsDuration("JWT_EXPIRES_IN", 24 * time.Hour),
+			SecretKey: getEnv("JWT_SECRET", "your-secret-key-change-in-production"),
+			ExpiresIn: getEnvAsDuration("JWT_EXPIRES_IN", 24*time.Hour),
 		},
-
-
 	}
-
 }
 
 func getEnv(key, defaultValue string) string {
@@ -82,7 +77,7 @@ func getEnvAsDuration(key string, defaultValue time.Duration) time.Duration {
 			return dur
 		}
 	}
-	return  defaultValue
+	return defaultValue
 }
 
 func getEnvAsInt(key string, defaultValue int) int {
@@ -93,9 +88,3 @@ func getEnvAsInt(key string, defaultValue int) int {
 	}
 	return defaultValue
 }
-
-
-
-
-
-
